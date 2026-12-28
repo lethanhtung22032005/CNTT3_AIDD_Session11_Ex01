@@ -1,0 +1,52 @@
+# Làm hỏng C2
+diff --git a/server/index.js b/server/index.js
+index 5eb9e5c..b20a8b2 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -117 +117 @@ createServer(async (request, response) => {
+-    if (!roomId || !owner || !title || !isValidDate || !startTime || !endTime || endTime <= startTime) {
++    if (!roomId || !owner || !isValidDate || !startTime || !endTime || endTime <= startTime) {
+
+$ npm test
+
+> test
+> node --test
+
+✔ C1: chặn đặt trùng giờ, lịch cũ còn nguyên (274.7668ms)
+✖ C2: thiếu nội dung thì từ chối, không lưu (15.6115ms)
+✔ C3: không cho lặp 13 tuần, không lưu buổi nào (9.7783ms)
+✔ C4: hai lịch liền kề đều được nhận (19.9007ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 546.949
+
+✖ failing tests:
+
+test at tests\booking-rules.test.js:25:1
+✖ C2: thiếu nội dung thì từ chối, không lưu (15.6115ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/Ss11/ex01/app/tests/booking-rules.test.js:30:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+exit code: 1
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)

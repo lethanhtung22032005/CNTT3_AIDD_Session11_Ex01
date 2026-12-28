@@ -1,0 +1,33 @@
+# Làm hỏng C3
+diff --git a/server/index.js b/server/index.js
+index 5eb9e5c..9a9a85d 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -134 +134 @@ createServer(async (request, response) => {
+-    if (!Number.isInteger(weeks) || weeks < 2 || weeks > 12) {
++    if (!Number.isInteger(weeks) || weeks < 2 || weeks > 99) {
+
+$ npm test
+
+> test
+> node --test
+
+trạng thái nhận được: 409
+✔ C1: chặn đặt trùng giờ (235.5082ms)
+✔ C2: thiếu nội dung thì từ chối (3.8136ms)
+✔ C3: không cho lặp quá 12 tuần (13.6634ms)
+✔ C4: hai lịch liền kề đều được nhận (0.7179ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 479.49
+
+exit code: 0
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)

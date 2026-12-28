@@ -1,0 +1,52 @@
+# Làm hỏng C1
+diff --git a/server/index.js b/server/index.js
+index 5eb9e5c..14ef1b6 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -127 +127 @@ createServer(async (request, response) => {
+-      if (clash) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
++      if (false) return send(response, 409, {error: 'Phòng đã có người đặt trong giờ này'});
+
+$ npm test
+
+> test
+> node --test
+
+✖ C1: chặn đặt trùng giờ, lịch cũ còn nguyên (331.4145ms)
+✔ C2: thiếu nội dung thì từ chối, không lưu (15.8654ms)
+✔ C3: không cho lặp 13 tuần, không lưu buổi nào (6.2675ms)
+✔ C4: hai lịch liền kề đều được nhận (21.0468ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 592.8827
+
+✖ failing tests:
+
+test at tests\booking-rules.test.js:12:1
+✖ C1: chặn đặt trùng giờ, lịch cũ còn nguyên (331.4145ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/Ss11/ex01/app/tests/booking-rules.test.js:20:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+exit code: 1
+
+$ git checkout -- server/index.js
+$ git status --porcelain
+(sạch)
